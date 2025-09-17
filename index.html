@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Naves Arcade AR - Marcador Personalizado</title>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background-color: #000;
+            color: white;
+        }
+        
+        .hint {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 12px;
+            z-index: 100;
+            font-size: 16px;
+            border-top: 2px solid #00ffea;
+        }
+        
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 20px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            z-index: 100;
+            width: 80%;
+            max-width: 400px;
+            border: 2px solid #ff00aa;
+        }
+        
+        .loading:after {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 40px;
+            margin: 15px auto 0;
+            border: 4px solid #00ffea;
+            border-top: 4px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            z-index: 100;
+            font-size: 24px;
+            text-shadow: 0 0 10px #00ffea, 0 0 20px #00ffea;
+            font-weight: bold;
+        }
+        
+        .instructions {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            z-index: 100;
+            font-size: 16px;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            margin: 0 20px;
+            border-radius: 10px;
+            border: 1px solid #ff00aa;
+        }
+        
+        .custom-marker {
+            position: absolute;
+            top: 120px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 100;
+        }
+        
+        .custom-marker img {
+            max-width: 200px;
+            border: 2px solid #00ffea;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 255, 234, 0.5);
+        }
+        
+        .custom-marker p {
+            margin-top: 10px;
+            font-size: 14px;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 5px;
+            border-radius: 5px;
+        }
+        
+        .controls {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 100;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #ff00aa, #00ffea);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 255, 234, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Escena AR -->
+    <a-scene
+        vr-mode-ui="enabled: false"
+        loading-screen="enabled: false;"
+        arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; matrixCodeType: 3x3;"
+        renderer="logarithmicDepthBuffer: true; precision: low;"
+        embedded>
+
+        <!-- Marcador personalizado (reemplazar con tu patrón) -->
+        <a-marker id="custom-marker" type="pattern" preset="custom" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png" smooth="true" smoothCount="5" smoothTolerance="0.01">
+            <!-- Nave 1 - Caza Estelar -->
+            <a-entity position="0 0.5 0" scale="0.8 0.8 0.8">
+                <a-image src="https://cdn.pixabay.com/photo/2016/08/11/21/41/spaceship-1587340_960_720.png" width="1.2" height="0.6" rotation="0 0 0"></a-image>
+                <a-animation attribute="rotation" dur="5000" to="0 360 0" repeat="indefinite" easing="linear"></a-animation>
+                <a-animation attribute="position" from="0 0.4 0" to="0 0.6 0" dur="2000" direction="alternate" repeat="indefinite" easing="easeInOutSine"></a-animation>
+            </a-entity>
+            
+            <!-- Nave 2 -Interceptor -->
+            <a-entity position="-0.8 0.5 0" scale="0.8 0.8 0.8">
+                <a-image src="https://cdn.pixabay.com/photo/2016/08/11/21/41/spaceship-1587341_960_720.png" width="1" height="0.5" rotation="0 0 0"></a-image>
+                <a-animation attribute="rotation" dur="4000" to="0 -360 0" repeat="indefinite" easing="linear"></a-animation>
+                <a-animation attribute="position" from="-0.8 0.4 0" to="-0.8 0.6 0" dur="1800" direction="alternate" repeat="indefinite" easing="easeInOutSine"></a-animation>
+            </a-entity>
+
+            <!-- Nave 3 - Caza Pesado -->
+            <a-entity position="0.8 0.5 0" scale="0.8 0.8 0.8">
+                <a-image src="https://cdn.pixabay.com/photo/2016/08/11/21/42/spaceship-1587343_960_720.png" width="1.1" height="0.55" rotation="0 0 0"></a-image>
+                <a-animation attribute="rotation" dur="4500" to="360 0 0" repeat="indefinite" easing="linear"></a-animation>
+                <a-animation attribute="position" from="0.8 0.4 0" to="0.8 0.6 0" dur="2200" direction="alternate" repeat="indefinite" easing="easeInOutSine"></a-animation>
+            </a-entity>
+        </a-marker>
+
+        <!-- Cámara -->
+        <a-entity camera></a-entity>
+    </a-scene>
+
+    <!-- Logo -->
+    <div class="logo">ARCADE AR PERSONALIZADO</div>
+    
+    <!-- Instrucciones -->
+    <div class="instructions">Usa el marcador personalizado que configures</div>
+
+    <!-- Mostrar marcador de ejemplo -->
+    <div class="custom-marker">
+        <img src="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png" alt="Marcador personalizado">
+        <p>Marcador actual (reemplázalo con el tuyo)</p>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls">
+        <button class="btn" onclick="changeMarker()">Cambiar Marcador</button>
+        <button class="btn" onclick="toggleZoom()">Ajustar Zoom</button>
+    </div>
+
+    <!-- Indicaciones -->
+    <div class="hint">Enfoca el marcador con tu cámara para ver las naves arcade</div>
+    
+    <!-- Pantalla de carga -->
+    <div class="loading" id="loading">
+        Cargando experiencia AR...
+        <br>
+        <small>Por favor espera</small>
+    </div>
+
+    <script>
+        // Ocultar mensaje de carga cuando la escena esté lista
+        document.querySelector('a-scene').addEventListener('loaded', function() {
+            setTimeout(function() {
+                document.getElementById('loading').style.display = 'none';
+            }, 2000);
+        });
+
+        // Detectar si es móvil y ajustar parámetros
+        function isMobile() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        // Ajustar configuración para móviles
+        if (isMobile()) {
+            document.querySelector('a-scene').setAttribute('arjs', 'sourceType: webcam; debugUIEnabled: false; detectionMode: mono; matrixCodeType: 3x3; sourceWidth: 480; sourceHeight: 640; displayWidth: 480; displayHeight: 640;');
+        }
+
+        // Preload images
+        window.onload = function() {
+            var imageUrls = [
+                'https://cdn.pixabay.com/photo/2016/08/11/21/41/spaceship-1587340_960_720.png',
+                'https://cdn.pixabay.com/photo/2016/08/11/21/41/spaceship-1587341_960_720.png',
+                'https://cdn.pixabay.com/photo/2016/08/11/21/42/spaceship-1587343_960_720.png'
+            ];
+            
+            imageUrls.forEach(function(url) {
+                var img = new Image();
+                img.src = url;
+            });
+        };
+
+        // Función para cambiar el marcador
+        function changeMarker() {
+            var newMarkerUrl = prompt("Por favor, introduce la URL de tu imagen para el marcador:", "https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png");
+            
+            if (newMarkerUrl) {
+                var marker = document.querySelector('#custom-marker');
+                marker.setAttribute('url', newMarkerUrl);
+                
+                var markerImg = document.querySelector('.custom-marker img');
+                markerImg.src = newMarkerUrl;
+                
+                alert("Marcador actualizado. Por favor, recarga la página para aplicar los cambios completamente.");
+            }
+        }
+
+        // Función para ajustar el zoom
+        function toggleZoom() {
+            var scene = document.querySelector('a-scene');
+            var camera = document.querySelector('[camera]');
+            
+            if (camera.getAttribute('zoom') === '1.5') {
+                camera.setAttribute('zoom', '1');
+                alert('Zoom normal activado');
+            } else {
+                camera.setAttribute('zoom', '1.5');
+                alert('Zoom aumentado activado');
+            }
+        }
+
+        // Solución alternativa para imágenes que no cargan
+        setTimeout(function() {
+            var images = document.querySelectorAll('a-image');
+            images.forEach(function(img) {
+                var src = img.getAttribute('src');
+                // Forzar recarga de imagen si no se ha cargado correctamente
+                img.setAttribute('src', '');
+                setTimeout(function() {
+                    img.setAttribute('src', src);
+                }, 100);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
